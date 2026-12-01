@@ -147,9 +147,267 @@ test( "Pact.all reports members and releases as a group", async () => {
 	const aSettlement = await pactAll.release(
 		new Pact.PactResolve( "stopped" )
 	);
-	expect( aSettlement ).toEqual({ sStatus : "resolved", x : "stopped" });
-	await expect( pactAll ).resolves.toBe( "stopped" );
+	expect( aSettlement ).toEqual({ sStatus : "resolved", x : [ "stopped", "stopped" ] });
+	await expect( pactAll ).resolves.toEqual([ "stopped", "stopped" ]);
+	await expect( pact0 ).resolves.toBe( "stopped" );
+	await expect( pact1 ).resolves.toBe( "stopped" );
 	fReport0( "late" );
 	await fpTick();
 	expect( vaLog ).toHaveLength( 2 );
 });
+
+test( "Pact.race releases pending owned members after its winner settles", async () => {
+	let fResolveWinner;
+	let bLoserCleaned = false;
+	const pactWinner = new Pact(( fResolve ) => { fResolveWinner = fResolve; });
+	const pactLoser = new Pact(() => () => { bLoserCleaned = true; });
+	const pactRace = Pact.race([ pactWinner, pactLoser ]);
+	fResolveWinner( "won" );
+	await expect( pactRace ).resolves.toBe( "won" );
+	await expect( pactLoser ).resolves.toBe( "race settled" );
+	expect( bLoserCleaned ).toBe( true );
+});
+
+test( "Pact.borrowed opts a shared member out of aggregate release", async () => {
+	let fResolveMember;
+	let bCleaned = false;
+	const pactMember = new Pact(( fResolve ) => {
+		fResolveMember = fResolve;
+		return () => { bCleaned = true; };
+	});
+	const pactAll = Pact.all([ Pact.borrowed( pactMember ) ]);
+	await pactAll.release( "stop aggregate" );
+	expect( bCleaned ).toBe( false );
+	let bStillPending = true;
+	pactMember.then(() => { bStillPending = false; });
+	await fpTick();
+	expect( bStillPending ).toBe( true );
+	fResolveMember( "natural completion" );
+	await expect( pactMember ).resolves.toBe( "natural completion" );
+});
+
+for( const sCombine of [ "all", "any", "race", "allSettled" ]){
+	for( const sOwnership of [ "no-borrowed", "borrowed", "mixed-borrowed" ]){
+		for( const sSettlement of [ "resolved", "rejected", "released-resolved", "released-rejected" ]){
+		test( `${sCombine}: ${sOwnership} members ${sSettlement}`, async () => {
+			const vsRelease = [];
+			const vWork = [ 0, 1 ].map(( n ) => {
+				const aWork = {};
+				aWork.pact = new Pact(( fResolve, fReject, fReport ) => {
+					aWork.fResolve = fResolve;
+					aWork.fReject = fReject;
+					return ( xReason ) => { vsRelease.push([ n, xReason ]); };
+				});
+				return aWork;
+			});
+			const vpact = vWork.map(( aWork, n ) => {
+				const bBorrowed = sOwnership === "borrowed"
+					|| ( sOwnership === "mixed-borrowed" && n === 0 );
+				return bBorrowed ? Pact.borrowed( aWork.pact ) : aWork.pact;
+			});
+			const pactCombined = Pact[ sCombine ]( vpact );
+			const err = new Error( "member rejected" );
+			const xValue = "member resolved";
+			const fSettle = ( aWork ) => {
+				if( sSettlement === "resolved" ){
+					aWork.fResolve( xValue );
+				}
+				else if( sSettlement === "rejected" ){
+					aWork.fReject( err );
+				}
+				else if( sSettlement === "released-resolved" ){
+					return aWork.pact.resolve( xValue );
+				}
+				else{
+					return aWork.pact.reject( err );
+				}
+			};
+			const bResolved = sSettlement.endsWith( "resolved" );
+			const pExpected = ( async () => {
+				if( sCombine === "all" ){
+					if( bResolved ){
+						await expect( pactCombined ).resolves.toEqual([ xValue, xValue ]);
+					}
+					else{
+						await expect( pactCombined ).rejects.toBe( err );
+					}
+				}
+				else if( sCombine === "any" ){
+					if( bResolved ){
+						await expect( pactCombined ).resolves.toBe( xValue );
+					}
+					else{
+						await expect( pactCombined ).rejects.toBeInstanceOf( AggregateError );
+					}
+				}
+				else if( sCombine === "allSettled" ){
+					await expect( pactCombined ).resolves.toEqual([
+						bResolved
+							? { status : "fulfilled", value : xValue }
+							: { status : "rejected", reason : err },
+						bResolved
+							? { status : "fulfilled", value : xValue }
+							: { status : "rejected", reason : err }
+					]);
+				}
+				else if( bResolved ){
+					await expect( pactCombined ).resolves.toBe( xValue );
+				}
+				else{
+					await expect( pactCombined ).rejects.toBe( err );
+				}
+			})();
+			if( sCombine === "race" ){
+				await fSettle( vWork[ 0 ]);
+			}
+			else{
+				await Promise.all( vWork.map( fSettle ));
+			}
+			await pExpected;
+			if( sCombine === "race" && sOwnership !== "borrowed" ){
+				await vWork[ 1 ].pact;
+			}
+			const bLoserOwned = sCombine === "race" && sOwnership !== "borrowed";
+			const nExpectedReleaseCalls = sCombine === "race"
+				? Number( sSettlement.startsWith( "released-" )) + Number( bLoserOwned )
+				: ( sSettlement.startsWith( "released-" ) ? 2 : 0 );
+			expect( vsRelease ).toHaveLength( nExpectedReleaseCalls );
+		});
+		}
+	}
+}
+
+for( const sCombine of [ "all", "any", "race", "allSettled" ]){
+	for( const sOwnership of [ "no-borrowed", "borrowed", "mixed-borrowed" ]){
+		test( `${sCombine}: ${sOwnership} member refusal`, async () => {
+			const vnRelease = [];
+			const errBusy = new Error( "busy" );
+			const vWork = [ 0, 1 ].map(( n ) => {
+				const aWork = {};
+				aWork.pact = new Pact(() => () => {
+					vnRelease.push( n );
+					if( n === ( sOwnership === "mixed-borrowed" ? 1 : 0 )){
+						throw errBusy;
+					}
+				});
+				return aWork;
+			});
+			const vpact = vWork.map(( aWork, n ) => {
+				const bBorrowed = sOwnership === "borrowed"
+					|| ( sOwnership === "mixed-borrowed" && n === 0 );
+				return bBorrowed ? Pact.borrowed( aWork.pact ) : aWork.pact;
+			});
+			const pactCombined = Pact[ sCombine ]( vpact );
+			if( sOwnership === "borrowed" ){
+				expect( await pactCombined.release( "stop" )).toEqual({
+					sStatus : "resolved", x : "stop"
+				});
+			}
+			else if( sOwnership === "no-borrowed"
+				&& [ "any", "race" ].includes( sCombine )
+			){
+				expect( await pactCombined.release( "stop" )).toEqual({
+					sStatus : "resolved", x : "stop"
+				});
+			}
+			else{
+				await expect( pactCombined.release( "stop" )).rejects.toBe( errBusy );
+			}
+			const nExpected = sOwnership === "borrowed" ? 0
+				: sCombine === "race" && sOwnership === "no-borrowed" ? 3
+					: sOwnership === "mixed-borrowed" ? 1 : 2;
+			expect( vnRelease ).toHaveLength( nExpected );
+		});
+	}
+}
+
+for( const sCombine of [ "all", "any", "race", "allSettled" ]){
+	for( const sOwnership of [ "no-borrowed", "borrowed", "mixed-borrowed" ]){
+		for( const sRelease of [ "released-resolved", "released-rejected" ]){
+			test( `${sCombine}: aggregate ${sOwnership} ${sRelease}`, async () => {
+				const vsRelease = [];
+				const vWork = [ 0, 1 ].map(( n ) => {
+					const aWork = {};
+					aWork.pact = new Pact(() => ( xReason ) => {
+						vsRelease.push([ n, xReason ]);
+					});
+					return aWork;
+				});
+				const vpact = vWork.map(( aWork, n ) => {
+					const bBorrowed = sOwnership === "borrowed"
+						|| ( sOwnership === "mixed-borrowed" && n === 0 );
+					return bBorrowed ? Pact.borrowed( aWork.pact ) : aWork.pact;
+				});
+				const pactCombined = Pact[ sCombine ]( vpact );
+				const err = new Error( "aggregate release" );
+				const xValue = "aggregate release";
+				const xReason = sRelease === "released-resolved"
+					? new Pact.PactResolve( xValue )
+					: new Pact.PactReject( err );
+				const bAllOwned = sOwnership === "no-borrowed";
+				const aRelease = await pactCombined.release( xReason );
+				let sExpectedStatus = "resolved";
+				let xExpected;
+				if( sRelease === "released-resolved" ){
+					xExpected = bAllOwned && sCombine === "all"
+						? [ xValue, xValue ]
+						: bAllOwned && sCombine === "allSettled"
+							? [
+								{ status : "fulfilled", value : xValue },
+								{ status : "fulfilled", value : xValue }
+							]
+							: xValue;
+				}
+				else if( sCombine === "allSettled" && bAllOwned ){
+					xExpected = [
+						{ status : "rejected", reason : err },
+						{ status : "rejected", reason : err }
+					];
+				}
+				else if( sCombine === "any" && bAllOwned ){
+					sExpectedStatus = "rejected";
+					xExpected = undefined;
+				}
+				else{
+					sExpectedStatus = "rejected";
+					xExpected = err;
+				}
+				expect( aRelease.sStatus ).toBe( sExpectedStatus );
+				if( sExpectedStatus === "rejected" && sCombine === "any" && bAllOwned ){
+					expect( aRelease.x ).toBeInstanceOf( AggregateError );
+				}
+				else{
+					expect( aRelease.x ).toEqual( xExpected );
+				}
+				if( sExpectedStatus === "rejected" ){
+					await expect( pactCombined ).rejects.toBe( aRelease.x );
+				}
+				else{
+					await expect( pactCombined ).resolves.toEqual( xExpected );
+				}
+			const nOwned = sOwnership === "no-borrowed" ? 2
+				: sOwnership === "mixed-borrowed" ? 1 : 0;
+			expect( vsRelease ).toHaveLength( nOwned );
+			for( let n = 0; n < vWork.length; n++ ){
+				const bOwned = sOwnership === "no-borrowed"
+					|| ( sOwnership === "mixed-borrowed" && n === 1 );
+				if( bOwned ){
+					if( sRelease === "released-resolved" ){
+						await expect( vWork[ n ].pact ).resolves.toBe( xValue );
+					}
+					else{
+						await expect( vWork[ n ].pact ).rejects.toBe( err );
+					}
+				}
+				else{
+					const xState = await Promise.race([
+						vWork[ n ].pact.then(() => "settled", () => "settled"),
+						fpTick().then(() => "pending")
+					]);
+					expect( xState ).toBe( "pending" );
+				}
+			}
+		});
+		}
+	}
+}

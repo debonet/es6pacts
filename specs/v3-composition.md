@@ -111,7 +111,7 @@ Interpreted-language project; no build step.
   * `resolve()` / `reject()` verbs on a Pact chain with `.progress` attached.
   * Chain windowing on Pacts: observer attached before `.then` sees only that stage; observer attached after sees the forwarded stream plus a handler-returned Pact's stream (the reporting spec's windowing example, exercised through the mixin).
   * `releaseOn` with an AbortController.
-  * A Pact combinator (`Pact.all`) emits `{ task : n, report : x }` member reports and both report suppression and group release work on the combined pact.
+* Pact combinators emit `{ task : n, report : x }` member reports; releasing an aggregate releases pending owned members, while `Pact.borrowed( pact )` opts a shared member out. `Pact.race` releases its other pending owned members when the first member settles.
 * v2 continuity: `test/v2compat.test.js` per `specs/v3-v2compat.md` (additive; existing suite untouched).
 * The test file's existing polyfill shim for running without jest is dropped; jest is the declared runner.
 

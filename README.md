@@ -8,6 +8,7 @@ Releasable, reporting Promises for JavaScript ES6.
 * One line of composition: `fclassReleasable( Task )`. Release semantics come from `@debonet/es6pledges`; reporting semantics come from `@debonet/es6tasks`.
 * The constructor takes a single executor argument, `( fResolve, fReject, fReport ) => xPolicy`. The executor's RETURN VALUE is the release policy; the v2 second constructor argument is removed.
 * Progress reports stop when the pact settles. This is a library guarantee (post-settle suppression), not executor discipline.
+* v4 is breaking: combinators own releasable members by default. Use `Pact.borrowed( pact )` to opt a shared member out; see es6pledges' [v4 migration guide](https://github.com/debonet/es6pledges/blob/main/specs/v4-migration.md).
 
 ## Example
 
@@ -143,7 +144,7 @@ Cancel a pipeline at its SOURCE: release the base pact you hold, and cancellatio
 * Delivery is queued on a microtask. There is no replay buffer: attach late, miss earlier reports.
 * Once the pact settles, further reports are dropped by the library.
 * Derived pacts forward their parent's report stream, plus the stream of any pact a handler returns. Attachment position selects the observation window (see Chain Windowing).
-* Combinators (`Pact.all`, `any`, `race`, `allSettled`) re-emit member reports as `{ task : n, report : x }` and suppress them once the combined pact settles. Releasing a combined pact settles the combined pact only; members are not owned and keep running.
+* Combinators (`Pact.all`, `any`, `race`, `allSettled`) re-emit member reports as `{ task : n, report : x }` and suppress them once the combined pact settles. They own releasable members by default: releasing the aggregate releases its pending owned members, and the first `race` settlement releases the other pending owned members. Use `Pact.borrowed( pact )` to opt a member out. Native Promises are never cancelled.
 
 ## Interlocking Guarantees
 
