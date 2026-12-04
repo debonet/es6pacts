@@ -12,7 +12,7 @@ const { execFileSync: fExecFileSync } = require( "node:child_process" );
 const { delimiter: sPathDelimiter, join: fPathJoin, resolve: fPathResolve }
 	= require( "node:path" );
 
-// @proves s-u4bqal@140b3b2
+// @proves s-u4bqal@6b1a358
 // @proves s-tximo2@32bb211
 // @proves s-8p5x53@e4344b8
 // @proves s-uehkty@d3263d5
@@ -63,4 +63,37 @@ const { delimiter: sPathDelimiter, join: fPathJoin, resolve: fPathResolve }
 	}
 	expect( xFailure?.status ).toBe( 1 );
 	expect( sCalledWith ).toBe( "validate" );
+});
+
+// @proves s-oidpub@1307a87
+/* {#t-z4wt63} */ test( "publish workflow uses GitHub OIDC without a long-lived npm token", () => {
+	const sWorkflow = fsReadFileSync(
+		fPathResolve( ".github/workflows/publish.yml" ), "utf8"
+	);
+	expect( sWorkflow ).toContain( 'tags:\n      - "v*"' );
+	expect( sWorkflow ).toContain( "id-token: write" );
+	expect( sWorkflow ).toContain( "node-version: 24" );
+	expect( sWorkflow ).toContain( "npm ci" );
+	expect( sWorkflow ).toContain( "npm test" );
+	expect( sWorkflow ).toContain( "npm publish --access public" );
+	expect( sWorkflow ).not.toContain( "NPM_TOKEN" );
+	expect(() => fExecFileSync( "node", [
+		fPathResolve( "scripts/verify-release-tag.js" )
+	], {
+		env : {
+			...process.env,
+			GITHUB_REF_TYPE : "tag",
+			GITHUB_REF_NAME : `v${ aPackage.version }`
+		}
+	})).not.toThrow();
+	expect(() => fExecFileSync( "node", [
+		fPathResolve( "scripts/verify-release-tag.js" )
+	], {
+		env : {
+			...process.env,
+			GITHUB_REF_TYPE : "tag",
+			GITHUB_REF_NAME : "v0.0.0"
+		},
+		stdio : "ignore"
+	})).toThrow();
 });
