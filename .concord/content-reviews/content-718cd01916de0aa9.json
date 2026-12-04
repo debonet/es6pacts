@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-718cd01916de0aa9",
+  "semantic_id": "s-nnupo8",
+  "content_hash": "3a59bd6f0952e7bbeeab51f5fd63f82c6344f8c2524a3f9532ffaca56dfdb81f",
+  "verdict": "needs-splitting",
+  "note": "Split raw-value delivery, registration order, and ignored observer return values; each is independently testable.",
+  "reviewed_at": "2026-12-04T13:32:47.107Z"
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-873e8cf698c812a0",
+  "semantic_id": "s-3tasf3",
+  "content_hash": "da87856a4ced929ed7b8e839b71ab7cb50a26100780b83f50c28e056212fdef2",
+  "verdict": "adequate",
+  "note": "This specifies one package requirement: the es6tasks dependency range is ^4.0.0.",
+  "reviewed_at": "2026-12-04T14:10:59.719Z"
+}

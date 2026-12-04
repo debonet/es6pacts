@@ -1,6 +1,6 @@
 "use strict";
 
-// @implements s-oidpub@1307a87
+// @implements s-cd0gag@0c2f002
 // @tested-by #t-z4wt63
 const { version: sVersion } = require( "../package.json" );
 

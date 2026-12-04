@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-e689336211b6b551",
+  "semantic_id": "s-cd0gag",
+  "content_hash": "a165062891d291b17800031f6b7ccd8d087aabe600e01ad5210e093662af1ca7",
+  "verdict": "adequate",
+  "note": "One release check: verify the pushed tag matches the package.json version.",
+  "reviewed_at": "2026-12-04T19:26:13.522Z"
+}

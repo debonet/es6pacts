@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-2eda2d1839b03a21",
+  "semantic_id": "s-z24yat",
+  "content_hash": "2eb0f91fd01f02c201c19659473a6c8abdd7c2e00f97030da5a6b7a554209e38",
+  "verdict": "needs-splitting",
+  "note": "Split registration of a progress observer from returning the same Pact; either can succeed independently.",
+  "reviewed_at": "2026-12-04T13:32:20.782Z"
+}

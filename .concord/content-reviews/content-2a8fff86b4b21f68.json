@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-2a8fff86b4b21f68",
+  "semantic_id": "s-mqrcha",
+  "content_hash": "01bad8b6df546d3b51013dbcb6665c6b2ba56e098b3b64fb8bfed33e77772f50",
+  "verdict": "adequate",
+  "note": "This states one release-policy channel: the executor's return value is interpreted according to es6pledges.",
+  "reviewed_at": "2026-12-04T13:32:20.176Z"
+}

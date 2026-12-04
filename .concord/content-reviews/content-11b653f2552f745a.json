@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-11b653f2552f745a",
+  "semantic_id": "s-oidpub",
+  "content_hash": "a287fde6273bf912c3d8b0956b821a03b5458a2506dcea7dde30cba4a84e6391",
+  "verdict": "needs-splitting",
+  "note": "Split the release workflow into separate trigger, version verification, test, npm publication, OIDC authentication, and no-long-lived-token obligations.",
+  "reviewed_at": "2026-12-04T13:30:53.286Z"
+}

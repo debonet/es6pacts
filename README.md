@@ -157,7 +157,7 @@ This module adds no behavior of its own; the complete contracts live upstream:
 
 * `@debonet/es6pledges` [Pledge contract](https://github.com/debonet/es6pledges/blob/main/specs/pledge.md) — constructor, executor, release policy, dispatch, wrappers, release contract, verbs, and `releaseOn`.
 * `@debonet/es6pledges` [chain and combinator contract](https://github.com/debonet/es6pledges/blob/main/specs/chains-combinators.md) — release ownership for chains and aggregates.
-* `@debonet/es6tasks` [reporting contract](https://github.com/debonet/es6tasks/blob/main/specs/v3-reporting.md) — observer model, asynchronous delivery, post-settle suppression, windowing, and combinator report format.
+* `@debonet/es6tasks` [reporting contract](https://github.com/debonet/es6tasks/blob/main/specs/task-reporting.md) — observer model, asynchronous delivery, post-settle suppression, windowing, and combinator report format.
 
 ## See Also
 

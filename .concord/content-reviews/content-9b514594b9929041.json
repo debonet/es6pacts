@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-9b514594b9929041",
+  "semantic_id": "s-pfzr3e",
+  "content_hash": "39b215f13e23e7d397ab1be310548de75f6614b041c9fefb7d8ab1f27008d250",
+  "verdict": "adequate",
+  "note": "The constructor statement gives one executor-argument shape, consistent with the neighboring pass-through and release-policy statements.",
+  "reviewed_at": "2026-12-04T13:32:19.557Z"
+}

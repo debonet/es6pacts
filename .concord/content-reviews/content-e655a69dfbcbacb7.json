@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-e655a69dfbcbacb7",
+  "semantic_id": "s-93f2gv",
+  "content_hash": "8e67abcbb15bd9ea2ae44174d524a8dfb941418037c2da9daac199c2e0401cd3",
+  "verdict": "needs-splitting",
+  "note": "The line combines composing the dependencies with preserving each dependency public contract; each can be met independently.",
+  "reviewed_at": "2026-12-04T14:11:06.857Z"
+}

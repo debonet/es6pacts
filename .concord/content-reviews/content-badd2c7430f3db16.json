@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-badd2c7430f3db16",
+  "semantic_id": "s-20ibgx",
+  "content_hash": "5e464ea393a0698c5cef5ed489f6a5d1d94f4fe367bd8e3db1afa4eb52689254",
+  "verdict": "adequate",
+  "note": "One gate contract: the pre-commit hook runs concord validate and rejects commits when validation fails.",
+  "reviewed_at": "2026-12-04T19:26:00.822Z"
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-88d9c9ca28a819b2",
+  "semantic_id": "s-g677ou",
+  "content_hash": "5359748d72d82c856891c02d0d65c22379816e6e1e074c969d58465cbdbcb9ae",
+  "verdict": "adequate",
+  "note": "One authentication obligation: use GitHub OIDC trusted publishing for npm publication.",
+  "reviewed_at": "2026-12-04T19:26:26.768Z"
+}

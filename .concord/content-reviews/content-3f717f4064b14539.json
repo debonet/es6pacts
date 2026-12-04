@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-3f717f4064b14539",
+  "semantic_id": "s-hjlgaq",
+  "content_hash": "f1c747fc2d94be3e018bc11fcf549f0607f790e4ca983e1eb5c7942ca0a0052e",
+  "verdict": "adequate",
+  "note": "One obligation: pushing a version tag triggers the publish workflow; tag verification and publishing are separate.",
+  "reviewed_at": "2026-12-04T19:26:13.209Z"
+}

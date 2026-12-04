@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-88b0118fa690e104",
+  "semantic_id": "s-ffyp5v",
+  "content_hash": "6a6804d8521e2ae8a31d667a6b1e8549f97cc5a22805e338e02fa9692005b43d",
+  "verdict": "needs-splitting",
+  "note": "No compilation, no bundling, and direct Node consumption are independently verifiable package requirements.",
+  "reviewed_at": "2026-12-04T19:26:33.424Z"
+}

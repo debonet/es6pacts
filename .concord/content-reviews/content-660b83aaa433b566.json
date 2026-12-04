@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-660b83aaa433b566",
+  "semantic_id": "s-c736tb",
+  "content_hash": "85e595bd3a8bb389c781168b8c58625a109e9d87539fd6d585b0edb972220366",
+  "verdict": "needs-splitting",
+  "note": "Split this dependency summary into the release pipeline, settle methods, releaseOn, and statics/combinators contracts; these can be satisfied independently.",
+  "reviewed_at": "2026-12-04T13:32:46.807Z"
+}

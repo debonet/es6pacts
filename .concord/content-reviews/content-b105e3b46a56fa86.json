@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-b105e3b46a56fa86",
+  "semantic_id": "s-20ibgx",
+  "content_hash": "8e9a9473c146648526d9cdb0087025f552cfa963e1dd033621813f32b45b48eb",
+  "verdict": "needs-splitting",
+  "note": "Split the hook contract into two independently testable statements: it runs concord validate, and it refuses commits when validation fails.",
+  "reviewed_at": "2026-12-04T13:30:52.683Z"
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-0d677fe8aba6bbb8",
+  "semantic_id": "s-uehkty",
+  "content_hash": "eb3dd2adeea739050a52c7fd0c1c537aa0054168bf5c0cee4991aeaef995179f",
+  "verdict": "adequate",
+  "note": "One command contract: npm run spec-coverage invokes concord spec-coverage from the package root.",
+  "reviewed_at": "2026-12-04T19:26:00.514Z"
+}

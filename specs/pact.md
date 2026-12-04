@@ -32,6 +32,7 @@ Statement ids: complete
 ## Dependencies
 
 * {#s-93f2gv <arch} Pact MUST compose `@debonet/es6pledges` with `@debonet/es6tasks` while preserving both libraries' public behavior.
+* {#s-3tasf3 <m-1jjrl1@4a3e8c4}4a3e8c4}4a3e8c4} The package MUST depend on `@debonet/es6tasks` using the version range `^4.0.0`.
 
 ## Error Handling
 

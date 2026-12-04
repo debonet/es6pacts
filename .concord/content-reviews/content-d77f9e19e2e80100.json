@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-d77f9e19e2e80100",
+  "semantic_id": "s-g677ou",
+  "content_hash": "0306b9df87e220103373759d743443c72ffa0f848e2e1297a283b331e4b5a89c",
+  "verdict": "adequate",
+  "note": "One authentication requirement: use GitHub OIDC trusted publishing.",
+  "reviewed_at": "2026-12-04T19:27:11.965Z"
+}

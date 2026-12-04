@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-a9a03f1984b71d78",
+  "semantic_id": "s-2epdim",
+  "content_hash": "f58c5e2e17a40ccad795891b7ef800950e1abb78315f77acfed05ad9b31a04be",
+  "verdict": "needs-splitting",
+  "note": "Split executor parameter position from the report behavior defined by es6tasks; each can pass independently.",
+  "reviewed_at": "2026-12-04T13:32:19.862Z"
+}

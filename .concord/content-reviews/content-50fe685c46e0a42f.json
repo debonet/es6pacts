@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-50fe685c46e0a42f",
+  "semantic_id": "s-0r4t26",
+  "content_hash": "20637c606e7d5693e8d1d769f3ae72d9e09f5b44ac5fef06bfc30a6bce1dcad2",
+  "verdict": "needs-splitting",
+  "note": "Split the purpose into independent releasable Promise behavior, progress reporting, and Promise compatibility obligations.",
+  "reviewed_at": "2026-12-04T13:30:53.585Z"
+}

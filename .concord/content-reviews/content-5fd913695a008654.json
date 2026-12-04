@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-5fd913695a008654",
+  "semantic_id": "s-d5jpzq",
+  "content_hash": "b38eb9ae7c657c90462c1df65ed1b1fd7a2c41afad891ba37c54830cde21ceb5",
+  "verdict": "needs-splitting",
+  "note": "The line combines release refusal, Promise rejection, and observer error behavior, which have separate contracts.",
+  "reviewed_at": "2026-12-04T14:11:15.306Z"
+}

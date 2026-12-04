@@ -17,7 +17,10 @@ const { delimiter: sPathDelimiter, join: fPathJoin, resolve: fPathResolve }
 // @proves s-8p5x53@e4344b8
 // @proves s-uehkty@d3263d5
 // @proves s-20ibgx@8c02e33
-// @proves s-ffyp5v@8fabe31
+// @proves s-tjxt06@fb542ea
+// @proves s-1l5dwj@384687a
+// @proves s-i1x62j@959e094
+// @proves s-3tasf3@08c6449
 /* {#t-29vqbx} */ test( "package declares its supported commands and hook", () => {
 	expect( aPackage.scripts.test ).toBe( "jest" );
 	expect( aPackage.jest.roots ).toEqual([ "<rootDir>/test" ]);
@@ -27,7 +30,10 @@ const { delimiter: sPathDelimiter, join: fPathJoin, resolve: fPathResolve }
 	expect( aPackage.scripts[ "spec-coverage" ] )
 		.toBe( "concord spec-coverage" );
 	expect( aPackage.scripts.build ).toBeUndefined();
+	expect( aPackage.scripts.compile ).toBeUndefined();
+	expect( aPackage.scripts.bundle ).toBeUndefined();
 	expect( aPackage.main ).toBe( "src/es6pacts.js" );
+	expect( aPackage.dependencies[ "@debonet/es6tasks" ]).toBe( "^4.0.0" );
 	fMkdirSync( "./tmp", { recursive : true });
 	const sTemp = fMkdtempSync( "./tmp/concord-hook-" );
 	const sTempAbsolute = fPathResolve( sTemp );
@@ -65,7 +71,14 @@ const { delimiter: sPathDelimiter, join: fPathJoin, resolve: fPathResolve }
 	expect( sCalledWith ).toBe( "validate" );
 });
 
-// @proves s-oidpub@1307a87
+// @proves s-hjlgaq@b5c73b6
+// @proves s-cd0gag@0c2f002
+// @proves s-v23phd@a07e225
+// @proves s-be76ko@ffbc40f
+// @proves s-cba5gt@9a1733e
+// @proves s-odx7z4@66b3680
+// @proves s-g677ou@bd36cfb
+// @proves s-jnh5uq@efefff5
 /* {#t-z4wt63} */ test( "publish workflow uses GitHub OIDC without a long-lived npm token", () => {
 	const sWorkflow = fsReadFileSync(
 		fPathResolve( ".github/workflows/publish.yml" ), "utf8"
@@ -74,7 +87,9 @@ const { delimiter: sPathDelimiter, join: fPathJoin, resolve: fPathResolve }
 	expect( sWorkflow ).toContain( "id-token: write" );
 	expect( sWorkflow ).toContain( "node-version: 24" );
 	expect( sWorkflow ).toContain( "npm ci" );
+	expect( sWorkflow ).toContain( "npm run validate" );
 	expect( sWorkflow ).toContain( "npm test" );
+	expect( sWorkflow ).toContain( "npm run spec-coverage" );
 	expect( sWorkflow ).toContain( "npm publish --access public" );
 	expect( sWorkflow ).not.toContain( "NPM_TOKEN" );
 	expect(() => fExecFileSync( "node", [

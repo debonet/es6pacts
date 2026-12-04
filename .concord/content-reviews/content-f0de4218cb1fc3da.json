@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-f0de4218cb1fc3da",
+  "semantic_id": "s-v23phd",
+  "content_hash": "30c062436df7fe0633c4d4074a314c803ffa70568a67ea10961ef8bbfb96dbc6",
+  "verdict": "adequate",
+  "note": "One CI gate: run npm run validate before publishing.",
+  "reviewed_at": "2026-12-04T19:26:13.824Z"
+}

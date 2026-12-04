@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-f99ec571f4e4188d",
+  "semantic_id": "s-be76ko",
+  "content_hash": "fe06094cb0723e9a7a93ffd63842b07fd28f5d04dca8f5153f1d138320ce5824",
+  "verdict": "adequate",
+  "note": "One CI gate: run npm test before publishing.",
+  "reviewed_at": "2026-12-04T19:26:14.130Z"
+}

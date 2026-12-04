@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-4d83cace331e6b5e",
+  "semantic_id": "s-u4bqal",
+  "content_hash": "7b27e01790ea6bbb9c0b465fc798f44c3535d859a5580617785c6598f00e6a19",
+  "verdict": "needs-splitting",
+  "note": "Split the test script contract into suite execution and exclusion of scratch checkouts under tmp; either can pass independently.",
+  "reviewed_at": "2026-12-04T13:30:52.986Z"
+}

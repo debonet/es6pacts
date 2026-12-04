@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-dd43aeba93fee613",
+  "semantic_id": "s-jnh5uq",
+  "content_hash": "40551abaf6ba010487eab46d9618ba0001e01677bfa53f06dc3f517e9bec4785",
+  "verdict": "adequate",
+  "note": "One security obligation: do not use a long-lived npm publish token.",
+  "reviewed_at": "2026-12-04T19:26:26.464Z"
+}

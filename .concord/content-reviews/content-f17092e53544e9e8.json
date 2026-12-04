@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-f17092e53544e9e8",
+  "semantic_id": "s-su5u2o",
+  "content_hash": "3b180f8a6b593d5b62862148342d2a24b0fdf289d438285ee02f8d168d0149f5",
+  "verdict": "needs-splitting",
+  "note": "Split standard two-argument Promise semantics from the requirement that then returns a Pact; either can hold without the other.",
+  "reviewed_at": "2026-12-04T13:32:21.090Z"
+}

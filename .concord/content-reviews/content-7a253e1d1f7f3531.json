@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-7a253e1d1f7f3531",
+  "semantic_id": "s-231g05",
+  "content_hash": "575d86aaeb88fdfdb495190d43f1e9e81fcff84c5bb3e8347d075fcc43d041e9",
+  "verdict": "needs-splitting",
+  "note": "Split exposure of all, any, race, allSettled, and borrowed into separate obligations; the API could omit any one while exposing the others.",
+  "reviewed_at": "2026-12-04T13:32:20.473Z"
+}

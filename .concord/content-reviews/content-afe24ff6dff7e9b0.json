@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-afe24ff6dff7e9b0",
+  "semantic_id": "s-ffyp5v",
+  "content_hash": "e4a0e654ef22bc79f96c3ebe26cc99b853d58cdd4104c634e5ea104cb1217c79",
+  "verdict": "needs-splitting",
+  "note": "Split the absence of a build step from direct Node.js use of the CommonJS entry point.",
+  "reviewed_at": "2026-12-04T13:30:53.883Z"
+}

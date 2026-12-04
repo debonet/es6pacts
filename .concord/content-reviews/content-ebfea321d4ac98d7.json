@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-ebfea321d4ac98d7",
+  "semantic_id": "s-odx7z4",
+  "content_hash": "b88670c47734cb017a6e788e4542be6152200dc640a1f5ddfcc2a49a51541f99",
+  "verdict": "adequate",
+  "note": "One obligation: the workflow publishes the public package to npm.",
+  "reviewed_at": "2026-12-04T19:27:11.660Z"
+}

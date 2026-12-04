@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-cc6975e1a75aa724",
+  "semantic_id": "m-1jjrl1",
+  "content_hash": "3b608aa49f7f3f575498fc51d318b3531ba63b690f2899774c466c99b44ccc14",
+  "verdict": "adequate",
+  "note": "The motive quotes the accepted direction to move es6tasks to 4.x and update es6pacts, naming both packages and the requested relationship explicitly.",
+  "reviewed_at": "2026-12-04T13:30:22.487Z"
+}

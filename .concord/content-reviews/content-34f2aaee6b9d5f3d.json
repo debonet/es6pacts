@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "content-34f2aaee6b9d5f3d",
+  "semantic_id": "s-odx7z4",
+  "content_hash": "612d1b9de103dcc77e7e20c7dff4e2b0f82087a65bde734d67cca8213a3bf978",
+  "verdict": "adequate",
+  "note": "One publishing obligation: publish the public package to npm.",
+  "reviewed_at": "2026-12-04T19:26:26.155Z"
+}
