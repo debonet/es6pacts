@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+:
+# @implements s-20ibgx@8c02e33
+# @tested-by #t-29vqbx
+if [ -x bin/concord ] && [ -f scripts/spec-map.js ]; then bin/concord validate || exit 1; else concord validate || exit 1; fi

@@ -1,0 +1,22 @@
+--- a/package.json
++++ b/package.json
+@@ -5,1 +5,3 @@
+   "main": "src/es6pacts.js",
++@implements s-ffyp5v@8fabe31
++@tested-by #t-29vqbx
+@@ -7,1 +9,3 @@
+     "test": "jest",
++@implements s-u4bqal@140b3b2
++@tested-by #t-29vqbx
+@@ -8,1 +12,3 @@
+     "diagnostics": "concord diagnostics",
++@implements s-tximo2@32bb211
++@tested-by #t-29vqbx
+@@ -9,1 +15,3 @@
+     "spec-coverage": "concord spec-coverage",
++@implements s-8p5x53@e4344b8
++@tested-by #t-29vqbx
+@@ -10,1 +18,3 @@
+     "validate": "concord validate"
++@implements s-uehkty@d3263d5
++@tested-by #t-29vqbx

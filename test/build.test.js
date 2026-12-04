@@ -1,0 +1,66 @@
+const aPackage = require( "../package.json" );
+const { readFileSync: fsReadFileSync } = require( "node:fs" );
+const {
+	chmodSync: fChmodSync,
+	existsSync: fbExistsSync,
+	mkdirSync: fMkdirSync,
+	mkdtempSync: fMkdtempSync,
+	rmSync: fRmSync,
+	writeFileSync: fWriteFileSync
+} = require( "node:fs" );
+const { execFileSync: fExecFileSync } = require( "node:child_process" );
+const { delimiter: sPathDelimiter, join: fPathJoin, resolve: fPathResolve }
+	= require( "node:path" );
+
+// @proves s-u4bqal@140b3b2
+// @proves s-tximo2@32bb211
+// @proves s-8p5x53@e4344b8
+// @proves s-uehkty@d3263d5
+// @proves s-20ibgx@8c02e33
+// @proves s-ffyp5v@8fabe31
+/* {#t-29vqbx} */ test( "package declares its supported commands and hook", () => {
+	expect( aPackage.scripts.test ).toBe( "jest" );
+	expect( aPackage.jest.roots ).toEqual([ "<rootDir>/test" ]);
+	expect( aPackage.scripts.diagnostics )
+		.toBe( "concord diagnostics" );
+	expect( aPackage.scripts.validate ).toBe( "concord validate" );
+	expect( aPackage.scripts[ "spec-coverage" ] )
+		.toBe( "concord spec-coverage" );
+	expect( aPackage.scripts.build ).toBeUndefined();
+	expect( aPackage.main ).toBe( "src/es6pacts.js" );
+	fMkdirSync( "./tmp", { recursive : true });
+	const sTemp = fMkdtempSync( "./tmp/concord-hook-" );
+	const sTempAbsolute = fPathResolve( sTemp );
+	const sConcord = fPathJoin( sTempAbsolute, "concord" );
+	const sCallLog = fPathJoin( sTempAbsolute, "called-with" );
+	fWriteFileSync( sConcord, "#!/bin/sh\nprintf '%s\\n' \"$*\" > \"$CONCORD_HOOK_LOG\"\nexit 1\n" );
+	fChmodSync( sConcord, 0o755 );
+	let xFailure;
+	let sCalledWith;
+	try{
+		fExecFileSync(
+			"bash",
+			[ fPathResolve( ".githooks/pre-commit" )],
+			{
+				cwd : sTemp,
+				env : {
+					...process.env,
+				PATH : sTempAbsolute + sPathDelimiter + process.env.PATH,
+					CONCORD_HOOK_LOG : sCallLog
+				},
+				stdio : "ignore"
+			}
+		);
+	}
+	catch( xError ){
+		xFailure = xError;
+		sCalledWith = fbExistsSync( sCallLog )
+			? fsReadFileSync( sCallLog, "utf8" ).trim()
+			: undefined;
+	}
+	finally{
+		fRmSync( sTemp, { recursive : true, force : true });
+	}
+	expect( xFailure?.status ).toBe( 1 );
+	expect( sCalledWith ).toBe( "validate" );
+});

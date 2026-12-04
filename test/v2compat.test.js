@@ -29,7 +29,8 @@ function fpPactDelay( dtm, dtmReport = 100 ){
 
 
 // --------------------------------------------
-test( "simple resolve", async () => {
+// @proves s-su5u2o@88a8f54
+/* {#t-tzyedv} */ test( "simple resolve", async () => {
 
 	let sProgress = "";
 

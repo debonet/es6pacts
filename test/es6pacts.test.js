@@ -11,7 +11,10 @@ const ftPact = ( fpRelease ) => {
 	return [ pact, fReportT ];
 };
 
-test( "executor receives fReport as the third parameter", () => {
+// @proves s-pfzr3e@87e1ca6
+// @proves s-v33van@91ce240
+// @proves s-2epdim@9883647
+/* {#t-bhf20p} */ test( "executor receives fReport as the third parameter", () => {
 	let fReportT;
 	new Pact(( fResolve, fReject, fReport ) => {
 		fReportT = fReport;
@@ -20,20 +23,42 @@ test( "executor receives fReport as the third parameter", () => {
 	expect( typeof fReportT ).toBe( "function" );
 });
 
-test( "observers get the same raw value in attachment order", async () => {
+// @proves s-nnupo8@11229c3
+// @proves s-84u567@3fcc1e4
+// @proves s-b3ym4y@17f1c05
+/* {#t-ovui9d} */ test( "observers get the same raw value in attachment order", async () => {
 	const [ pact, fReportT ] = ftPact(() => undefined );
 	const vtLog = [];
 	const xRaw = { z : 1 };
+	const xObserverError = new Error( "observer failed" );
+	const fnOriginalSetTimeout = global.setTimeout;
+	const vaScheduledTimers = [];
 	pact.progress(( x ) => vtLog.push([ "a", x ]));
+	pact.progress(() => { throw xObserverError; });
 	pact.progress(( x ) => vtLog.push([ "b", x ]));
-	fReportT( xRaw );
-	await fpTick();
-	expect( vtLog ).toEqual([[ "a", xRaw ], [ "b", xRaw ]]);
-	expect( vtLog[ 0 ][ 1 ]).toBe( xRaw );
-	expect( vtLog[ 1 ][ 1 ]).toBe( xRaw );
+	try{
+		global.setTimeout = ( fCallback, nDelay ) => {
+			vaScheduledTimers.push([ fCallback, nDelay ]);
+		};
+		fReportT( xRaw );
+		await Promise.resolve();
+		expect( vtLog ).toEqual([[ "a", xRaw ], [ "b", xRaw ]]);
+		expect( vtLog[ 0 ][ 1 ]).toBe( xRaw );
+		expect( vtLog[ 1 ][ 1 ]).toBe( xRaw );
+		expect( vaScheduledTimers ).toHaveLength( 1 );
+		const [ fRethrow, nDelay ] = vaScheduledTimers[ 0 ];
+		expect( nDelay ).toBe( 0 );
+		expect( fRethrow ).toThrow( xObserverError );
+	}
+	finally{
+		global.setTimeout = fnOriginalSetTimeout;
+	}
 });
 
-test( "release runs the cleanup, settles by dispatch, drops later reports",
+// @proves s-84u567@3fcc1e4
+// @proves s-mqrcha@712b604
+// @proves s-d5jpzq@adbe62d
+/* {#t-og4w4q} */ test( "release runs the cleanup, settles by dispatch, drops later reports",
 	async () => {
 		let bCleaned = false;
 		const [ pact, fReportT ] = ftPact(() => { bCleaned = true; });
@@ -50,7 +75,9 @@ test( "release runs the cleanup, settles by dispatch, drops later reports",
 	}
 );
 
-test( "a refused release leaves the pact pending with reports flowing",
+// @proves s-usvmro@c81dd1b
+// @proves s-d5jpzq@adbe62d
+/* {#t-gtnu79} */ test( "a refused release leaves the pact pending with reports flowing",
 	async () => {
 		const [ pact, fReportT ] = ftPact(
 			() => Promise.reject( new Error( "busy" ))
@@ -68,7 +95,9 @@ test( "a refused release leaves the pact pending with reports flowing",
 	}
 );
 
-test( "resolve verb flows an early value down a reporting chain", async () => {
+// @proves s-su5u2o@88a8f54
+// @proves s-kno9w7@f7cccc8
+/* {#t-vqu45h} */ test( "resolve verb flows an early value down a reporting chain", async () => {
 	const [ pact, fReportT ] = ftPact(() => undefined );
 	const vxLog = [];
 	const pactDone = pact
@@ -80,7 +109,9 @@ test( "resolve verb flows an early value down a reporting chain", async () => {
 	expect( vxLog ).toEqual([ "working" ]);
 });
 
-test( "reject verb rejects down a reporting chain", async () => {
+// @proves s-su5u2o@88a8f54
+// @proves s-kno9w7@f7cccc8
+/* {#t-t22udi} */ test( "reject verb rejects down a reporting chain", async () => {
 	const [ pact ] = ftPact(() => undefined );
 	const vxLog = [];
 	const pactCaught = pact
@@ -90,7 +121,9 @@ test( "reject verb rejects down a reporting chain", async () => {
 	await expect( pactCaught ).resolves.toBe( "caught:abort" );
 });
 
-test( "windowing: pre-then observer sees its stage; post-then sees the chain",
+// @proves s-0qh97y@e891fac
+// @proves s-z24yat@9ad98a3
+/* {#t-rkq2ll} */ test( "windowing: pre-then observer sees its stage; post-then sees the chain",
 	async () => {
 		const [ pactA, fReportA ] = ftPact(() => undefined );
 		const vxStageA = [];
@@ -113,7 +146,8 @@ test( "windowing: pre-then observer sees its stage; post-then sees the chain",
 	}
 );
 
-test( "releaseOn releases through an AbortController", async () => {
+// @proves s-c736tb@b3490b3
+/* {#t-n0vyb2} */ test( "releaseOn releases through an AbortController", async () => {
 	let bCleaned = false;
 	const controller = new AbortController();
 	const [ pact ] = ftPact(() => { bCleaned = true; });
@@ -123,7 +157,8 @@ test( "releaseOn releases through an AbortController", async () => {
 	expect( bCleaned ).toBe( true );
 });
 
-test( "releaseOn with a bare abort rejects by dispatch", async () => {
+// @proves s-c736tb@b3490b3
+/* {#t-esyi07} */ test( "releaseOn with a bare abort rejects by dispatch", async () => {
 	const controller = new AbortController();
 	const [ pact ] = ftPact(() => undefined );
 	expect( pact.releaseOn( controller.signal )).toBe( pact );
@@ -131,7 +166,12 @@ test( "releaseOn with a bare abort rejects by dispatch", async () => {
 	await expect( pact ).rejects.toThrow( /aborted/i );
 });
 
-test( "Pact.all reports members and releases as a group", async () => {
+// @proves s-231g05@1b9cecc
+// @proves s-bkx1j7@fc9bd01
+// @proves s-ycx946@9a63457
+// @proves s-0r4t26@0cb2228
+// @proves s-93f2gv@554efe9
+/* {#t-g2nlya} */ test( "Pact.all reports members and releases as a group", async () => {
 	const [ pact0, fReport0 ] = ftPact(() => undefined );
 	const [ pact1, fReport1 ] = ftPact(() => undefined );
 	const vaLog = [];
@@ -156,7 +196,9 @@ test( "Pact.all reports members and releases as a group", async () => {
 	expect( vaLog ).toHaveLength( 2 );
 });
 
-test( "Pact.race releases pending owned members after its winner settles", async () => {
+// @proves s-231g05@1b9cecc
+// @proves s-jb5z7c@d00a9c9
+/* {#t-ei8npz} */ test( "Pact.race releases pending owned members after its winner settles", async () => {
 	let fResolveWinner;
 	let bLoserCleaned = false;
 	const pactWinner = new Pact(( fResolve ) => { fResolveWinner = fResolve; });
@@ -168,7 +210,8 @@ test( "Pact.race releases pending owned members after its winner settles", async
 	expect( bLoserCleaned ).toBe( true );
 });
 
-test( "Pact.borrowed opts a shared member out of aggregate release", async () => {
+// @proves s-ycx946@9a63457
+/* {#t-coaged} */ test( "Pact.borrowed opts a shared member out of aggregate release", async () => {
 	let fResolveMember;
 	let bCleaned = false;
 	const pactMember = new Pact(( fResolve ) => {
@@ -189,7 +232,10 @@ test( "Pact.borrowed opts a shared member out of aggregate release", async () =>
 for( const sCombine of [ "all", "any", "race", "allSettled" ]){
 	for( const sOwnership of [ "no-borrowed", "borrowed", "mixed-borrowed" ]){
 		for( const sSettlement of [ "resolved", "rejected", "released-resolved", "released-rejected" ]){
-		test( `${sCombine}: ${sOwnership} members ${sSettlement}`, async () => {
+		// @proves s-c736tb@b3490b3
+		// @proves s-231g05@1b9cecc
+		// @proves s-ycx946@9a63457
+		/* {#t-mlm0iy} */ test( `${sCombine}: ${sOwnership} members ${sSettlement}`, async () => {
 			const vsRelease = [];
 			const vWork = [ 0, 1 ].map(( n ) => {
 				const aWork = {};
@@ -279,7 +325,9 @@ for( const sCombine of [ "all", "any", "race", "allSettled" ]){
 
 for( const sCombine of [ "all", "any", "race", "allSettled" ]){
 	for( const sOwnership of [ "no-borrowed", "borrowed", "mixed-borrowed" ]){
-		test( `${sCombine}: ${sOwnership} member refusal`, async () => {
+		// @proves s-ycx946@9a63457
+		// @proves s-d5jpzq@adbe62d
+		/* {#t-fylzww} */ test( `${sCombine}: ${sOwnership} member refusal`, async () => {
 			const vnRelease = [];
 			const errBusy = new Error( "busy" );
 			const vWork = [ 0, 1 ].map(( n ) => {
@@ -324,7 +372,9 @@ for( const sCombine of [ "all", "any", "race", "allSettled" ]){
 for( const sCombine of [ "all", "any", "race", "allSettled" ]){
 	for( const sOwnership of [ "no-borrowed", "borrowed", "mixed-borrowed" ]){
 		for( const sRelease of [ "released-resolved", "released-rejected" ]){
-			test( `${sCombine}: aggregate ${sOwnership} ${sRelease}`, async () => {
+			// @proves s-ycx946@9a63457
+			// @proves s-9rd8j7@0999376
+			/* {#t-3bkiqo} */ test( `${sCombine}: aggregate ${sOwnership} ${sRelease}`, async () => {
 				const vsRelease = [];
 				const vWork = [ 0, 1 ].map(( n ) => {
 					const aWork = {};
