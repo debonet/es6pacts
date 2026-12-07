@@ -38,5 +38,49 @@ const Task = require( "@debonet/es6tasks" );
 // @tested-by #t-ei8npz
 // @tested-by #t-rkq2ll
 // @tested-by #t-ovui9d
-module.exports = fclassReleasable( Task );
+const Pact = fclassReleasable( Task );
+
+// @implements s-1runhn@d02b171
+// @implements s-g076pa@ceeec75
+// @implements s-okyq55@35612f7
+// @implements s-8a4afd@e0923de
+// @implements s-asykmo@09531d3
+// @implements s-ruo87a@c0f8523
+// @tested-by #t-3mu9e7
+// @tested-by #t-l1kwtp
+// @tested-by #t-eagw2j
+// @tested-by #t-y3kb70
+// @tested-by #t-iwdbnz
+Pact.prototype.timeout = function timeout(
+	dtm,
+	fAlt,
+	dtmProgress = 0,
+	fFormatProgress = ( x ) => x
+){
+	return this[ fclassReleasable.timeoutSymbol ](
+		dtm,
+		fAlt,
+		dtmProgress,
+		fFormatProgress
+	);
+};
+
+// @implements s-7sgcxs@f52bf1d
+// @tested-by #t-pdead1
+Pact.prototype.deadline = function deadline(
+	dtm,
+	fAlt,
+	dtmProgress = 0,
+	fFormatProgress = ( x ) => x
+){
+	return this[ fclassReleasable.timeoutSymbol ](
+		dtm,
+		fAlt,
+		dtmProgress,
+		fFormatProgress,
+		true
+	);
+};
+
+module.exports = Pact;
 

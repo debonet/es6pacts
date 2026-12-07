@@ -1,6 +1,6 @@
 {
   "name": "@debonet/es6pacts",
-  "version": "4.0.2",
+  "version": "4.1.0",
   "description": "Releasable/cancellable and Reporting Promises for Javascript ES6",
   "main": "src/es6pacts.js",
   "scripts": {
@@ -33,7 +33,7 @@
   },
   "homepage": "https://github.com/debonet/es6pacts#readme",
   "dependencies": {
-    "@debonet/es6pledges": "^4.0.0",
+    "@debonet/es6pledges": "^4.1.0",
     "@debonet/es6tasks": "^4.0.0"
   },
   "devDependencies": {

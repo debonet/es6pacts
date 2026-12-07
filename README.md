@@ -133,6 +133,23 @@ All refusable, same pipeline. The instance `resolve` / `reject` are distinct fro
 
 `pact.releaseOn( signal )` requests a release when the AbortSignal fires, with `signal.reason` as `xReason`; it returns `this`. A bare `abort()` produces an AbortError, which rejects by dispatch; `abort( xValue )` resolves with the value. This is a refusable request, not an unconditional deadline.
 
+## Timeouts
+
+`pact.timeout( dtm, fAlternate, dtmProgress = 0, fFormatProgress = x => x )` returns a new Pact. It adopts the original outcome if it settles before the deadline; at the boundary, the original Pact wins. If the deadline wins, it starts the alternate and leaves the original work running.
+
+`pact.deadline()` has the same arguments and fallback behavior, plus a request to release the active parent Pact with a `TimeoutError`. The request follows the parent's release-consent policy: if accepted, the parent rejects with `TimeoutError` and its downstream `.catch()` handlers run; if refused, the parent remains pending while the deadline-derived Pact still follows the alternate's outcome.
+
+```javascript
+const pactWithFallback = pact.timeout(
+	5000,
+	() => loadFromBackup(),
+	1000,
+	dtm => `waiting ${dtm}ms`
+).progress( console.log );
+```
+
+Set `dtmProgress` to `0` to disable timeout or deadline progress reports. Otherwise, the formatter receives elapsed milliseconds; reports are emitted at that interval, with a final report just before the alternate starts. For chained timeouts, each listener starts its own deadline when the watched alternate starts. Releasing one waiting timeout stops only its timer and listener, leaving the watched Pact and sibling timeouts alone. `Pledge.timeout()` and `Pledge.deadline()` have only the first two arguments and do not emit progress reports.
+
 ## Chains
 
 Cancel a pipeline at its SOURCE: release the base pact you hold, and cancellation flows downstream as ordinary settlement. Releasing a derived pact never affects an ancestor; it settles the derived pact (and at most one owned child: an in-flight pact returned by its own stage handler).
